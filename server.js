@@ -696,7 +696,11 @@ app.put('/api/visitors/:id/status', auth, async (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log('Login with one of the users from users.json');
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+    console.log('Login with one of the users from users.json');
+  });
+}
+
+module.exports = app;
